@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aleinad Tattoo | Tattoo Artist Madrid</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #020406;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,59,59,.18), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(255,59,59,.12), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(255,59,59,.08), transparent 40%),
+        linear-gradient(180deg, #020406, #05080c 55%, #020406);
+      z-index: -3;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,59,59,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,59,59,.05) 1px, transparent 1px);
+      background-size: 55px 55px;
+      animation: gridMove 18s linear infinite;
+      z-index: -2;
+    }
+
+    @keyframes gridMove {
+      from { transform: translateY(0); }
+      to { transform: translateY(55px); }
+    }
+
+    .scanline {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(255,59,59,.05),
+        transparent
+      );
+      background-size: 100% 6px;
+      pointer-events: none;
+      z-index: 50;
+      opacity: .35;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(0,255,200,.2);
+      z-index: 20;
+    }
+
+    .nav-logo {
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #ff3b3b;
+      text-shadow: 0 0 18px #ff3b3b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      color: #dff;
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 1px;
+      opacity: .85;
+    }
+
+    .nav-links a:hover {
+      color: #ff3b3b;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 1000px;
+      margin-top: 60px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border: 1px solid rgba(0,255,200,.5);
+      border-radius: 999px;
+      color: #ff3b3b;
+      background: rgba(0,255,200,.08);
+      margin-bottom: 25px;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 10vw, 120px);
+      letter-spacing: 6px;
+      line-height: .9;
+      text-shadow:
+        0 0 15px rgba(0,255,213,.8),
+        0 0 45px rgba(0,255,213,.4);
+    }
+
+    .hero h2 {
+      margin-top: 18px;
+      font-size: clamp(18px, 3vw, 32px);
+      color: #bafef4;
+      font-weight: 300;
+      letter-spacing: 5px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 28px auto;
+      color: #b7c9cc;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .btn {
+      padding: 15px 28px;
+      border-radius: 12px;
+      border: 1px solid #ff3b3b;
+      color: #00110d;
+      background: #ff3b3b;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: 1px;
+      box-shadow: 0 0 30px rgba(255,59,59,.35);
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 55px rgba(0,255,213,.7);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: #ff3b3b;
+    }
+
+    section {
+      padding: 90px 7%;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title span {
+      color: #ff3b3b;
+      letter-spacing: 3px;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 6vw, 60px);
+      margin-top: 10px;
+      text-shadow: 0 0 20px rgba(255,59,59,.35);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      border: 1px solid rgba(255,59,59,.25);
+      background: linear-gradient(145deg, rgba(0,255,213,.09), rgba(255,255,255,.025));
+      padding: 28px;
+      border-radius: 22px;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+      transition: .35s;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,59,59,.12), transparent);
+      transform: translateX(-100%);
+      transition: .7s;
+    }
+
+    .card:hover::before {
+      transform: translateX(100%);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #ff3b3b;
+      box-shadow: 0 0 35px rgba(255,59,59,.18);
+    }
+
+    .card h3 {
+      color: #ff3b3b;
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .card p {
+      color: #b7c9cc;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .time {
+      color: #ff7070;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .booking-box {
+      max-width: 900px;
+      margin: auto;
+      border: 1px solid rgba(255,59,59,.35);
+      background: rgba(0,0,0,.45);
+      border-radius: 26px;
+      padding: 35px;
+      box-shadow: 0 0 45px rgba(255,59,59,.12);
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,59,59,.35);
+      background: rgba(255,255,255,.04);
+      color: white;
+      outline: none;
+      font-size: 15px;
+    }
+
+    select option {
+      background: #020406;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #ff3b3b;
+      box-shadow: 0 0 18px rgba(255,59,59,.25);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      height: 250px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,59,59,.25);
+      background:
+        linear-gradient(145deg, rgba(255,59,59,.18), rgba(0,0,0,.2)),
+        radial-gradient(circle at center, rgba(255,255,255,.14), transparent 55%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ff3b3b;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transition: .35s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 35px rgba(255,59,59,.25);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .contact-box {
+      padding: 30px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,59,59,.25);
+      background: rgba(0,0,0,.35);
+    }
+
+    .contact-box h3 {
+      color: #ff3b3b;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: #b7c9cc;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 35px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(0,255,213,.22);
+      background: rgba(0,0,0,.6);
+      color: #9fb;
+      letter-spacing: 1px;
+    }
+
+    .rapcer {
+      color: #ff3b3b;
+      text-shadow: 0 0 15px #ff3b3b;
+      font-weight: 900;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        padding: 16px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        letter-spacing: 2px;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+    }
+
+/* CAPA 2 - VISUAL ALEINAD TATTOO */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.88)), url("assets/artist-hero.png");
+  background-size: cover;
+  background-position: center;
+  opacity: .75;
+  z-index: -1;
+}
+
+.owner-section {
+  padding: 90px 7%;
+}
+
+.owner-box {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 35px;
+  align-items: center;
+  border: 1px solid rgba(255,59,59,.25);
+  background: rgba(0,0,0,.45);
+  border-radius: 26px;
+  padding: 30px;
+}
+
+.owner-photo {
+  min-height: 420px;
+  border-radius: 22px;
+  background: url("assets/artist-photo.png");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255,59,59,.35);
+}
+
+.owner-content span {
+  color: #ff3b3b;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.owner-content h2 {
+  margin-top: 12px;
+  font-size: clamp(34px, 5vw, 58px);
+}
+
+.owner-content p {
+  margin-top: 18px;
+  color: #d8d8d8;
+  line-height: 1.7;
+  font-size: 17px;
+}
+
+.gallery-item {
+  background-size: cover !important;
+  background-position: center !important;
+  align-items: flex-end;
+  padding: 18px;
+  justify-content: flex-start;
+  color: #fff;
+}
+
+.gallery-item span {
+  background: rgba(0,0,0,.72);
+  border: 1px solid rgba(255,59,59,.45);
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .owner-box {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .owner-photo {
+    min-height: 340px;
+  }
+}
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.social-icons a {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  background: rgba(255,59,59,.15);
+  border: 1px solid rgba(255,59,59,.45);
+  text-decoration: none;
+  font-size: 20px;
+  transition: .3s;
+}
+
+.social-icons a:hover {
+  background: #ff3b3b;
+  color: #000;
+  transform: translateY(-3px);
+}
+
+/* RAPCER PRIVATE PREVIEW LOCK */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    linear-gradient(rgba(0,0,0,.76), rgba(0,0,0,.92)),
+    url("assets/tattoo-lock.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 34px;
+  border-radius: 26px;
+  border: 1px solid rgba(255,59,59,.45);
+  background: rgba(0,0,0,.78);
+  text-align: center;
+  box-shadow: 0 0 50px rgba(255,59,59,.25);
+}
+
+.lock-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: url("assets/artist-hero.png");
+  background-size: cover;
+  background-position: center;
+  border: 2px solid rgba(255,59,59,.7);
+}
+
+.lock-card p {
+  color: #ff3b3b;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.lock-card h1 {
+  color: #fff;
+  font-size: 34px;
+  margin: 14px 0 24px;
+}
+
+.lock-card input {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.lock-card button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #ff3b3b;
+  color: #000;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+#lockError {
+  display: block;
+  color: #ff7070;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-logo"></div>
+      <p>PRIVATE TATTOO PREVIEW</p>
+      <h1>Aleinad Tattoo</h1>
+      <input id="lockPassword" type="password" placeholder="Enter access code" />
+      <button onclick="unlockPage()">ENTER</button>
+      <span id="lockError"></span>
+    </div>
+  </div>
+  <div class="scanline"></div>
+
+  <nav>
+    <div class="nav-logo">ALEINAD TATTOO</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#booking">Booking</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="hero">
+      <div class="badge">TATTOO ARTIST • MADRID SPAIN</div>
+      <h1>ALEINAD TATTOO</h1>
+      <h2>FINE LINE • ANIME • COVER UP</h2>
+      <p>
+        Custom tattoo work built for personal stories, fine line pieces, anime designs, cover ups, floral tattoos and premium appointment requests.
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn" href="#booking">BOOK APPOINTMENT</a>
+        <a class="btn secondary" href="#services">VIEW PORTFOLIO</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="owner-section" id="about">
+    <div class="owner-box">
+      <div class="owner-photo"></div>
+      <div class="owner-content">
+        <span>MEET THE ARTIST</span>
+        <h2>Aleinad Tattoo</h2>
+        <p>Aleinad is a tattoo artist based in Madrid, Spain. Her work includes fine line tattoos, anime pieces, cover ups, floral designs, lettering and custom tattoo projects.</p>
+        <p>This studio experience is built around appointment requests, custom ideas, client communication and making sure every tattoo project is organized before the session.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="owner-section" id="about">
+    <div class="owner-box">
+      <div class="owner-photo"></div>
+      <div class="owner-content">
+        <span>MEET THE ARTIST</span>
+        <h2>Aleinad Tattoo</h2>
+        <p>
+          Aleinad is a tattoo artist based in Madrid, Spain.
+          Her work includes fine line tattoos, anime pieces, cover ups, floral designs, lettering and custom tattoo projects.
+        </p>
+        <p>
+          This studio experience is built around appointment requests, custom ideas, client communication and making sure every tattoo project is organized before the session.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <span>SERVICE SYSTEM</span>
+      <h2>Tattoo Services</h2>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Fine Line Tattoo</h3>
+        <p>Clean fine line tattoo work with detail and precision.</p>
+        <div class="price">Consultation</div>
+        <div class="time">By request</div>
+      </div>
+
+      <div class="card">
+        <h3>Anime Tattoo</h3>
+        <p>Anime inspired tattoo work with custom color and detail.</p>
+        <div class="price">Consultation</div>
+        <div class="time">By request</div>
+      </div>
+
+      <div class="card">
+        <h3>Cover Up Tattoo</h3>
+        <p>Cover up tattoo work designed to transform old ink.</p>
+        <div class="price">Consultation</div>
+        <div class="time">By request</div>
+      </div>
+
+      <div class="card">
+        <h3>Floral Tattoo</h3>
+        <p>Floral tattoo designs with soft detail and personal meaning.</p>
+        <div class="price">Consultation</div>
+        <div class="time">By request</div>
+      </div>
+
+      <div class="card">
+        <h3>Lettering Tattoo</h3>
+        <p>Names, quotes and meaningful lettering tattoo work.</p>
+        <div class="price">Consultation</div>
+        <div class="time">By request</div>
+      </div>
+
+      <div class="card">
+        <h3>Custom Tattoo Project</h3>
+        <p>Custom tattoo request based on your idea, references and placement.</p>
+        <div class="price">Consultation</div>
+        <div class="time">By request</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="section-title">
+      <span>ONLINE BOOKING</span>
+      <h2>Book Your Appointment</h2>
+    </div>
+
+    <div class="booking-box">
+      <form onsubmit="sendBooking(event)">
+        <input id="name" type="text" placeholder="Full Name" required />
+        <input id="phone" type="text" placeholder="WhatsApp Number" required />
+
+        <select id="service" required>
+          <option value="">Select Tattoo Style</option>
+          <option>Fine Line Tattoo - Consultation</option>
+          <option>Anime Tattoo - Consultation</option>
+          <option>Cover Up Tattoo - Consultation</option>
+          <option>Floral Tattoo - Consultation</option>
+          <option>Lettering Tattoo - Consultation</option>
+          <option>Custom Tattoo Project - Consultation</option>
+        </select>
+
+        <input id="date" type="date" required />
+        <input id="time" type="time" required />
+
+        <textarea id="message" placeholder="Extra details"></textarea>
+
+        <button class="btn" type="submit">SEND BOOKING REQUEST</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-title">
+      <span>PORTFOLIO MODE</span>
+      <h2>Featured Tattoo Work</h2>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery-item" style="background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.75)), url('assets/tattoo-01.png');"><span>COVER UP</span></div>
+      <div class="gallery-item" style="background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.75)), url('assets/tattoo-02.png');"><span>ANIME COLOR</span></div>
+      <div class="gallery-item" style="background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.75)), url('assets/tattoo-03.png');"><span>FLORAL</span></div>
+      <div class="gallery-item" style="background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.75)), url('assets/tattoo-04.png');"><span>DRAGON BALL</span></div>
+      <div class="gallery-item" style="background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.75)), url('assets/tattoo-05.png');"><span>LETTERING</span></div>
+      <div class="gallery-item" style="background-image: linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.75)), url('assets/tattoo-06.png');"><span>FINE LINE</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <span>CONTACT NODE</span>
+      <h2>Visit Aleinad Tattoo Studio</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3>Location</h3>
+<p>Madrid, España<br />Private studio by appointment</p>
+<br />
+<a href="https://maps.google.com/?q=Madrid+Spain" target="_blank" class="btn">OPEN GOOGLE MAPS</a>
+      </div>
+
+      <div class="contact-box">
+        <h3>Contact</h3>
+        <p>
+          Phone: <a href="tel:+34604247228" style="color:#ffffff; text-decoration:none;">+34 604 24 72 28</a><br />
+          WhatsApp: <a href="https://wa.me/34604247228" target="_blank" style="color:#ffffff; text-decoration:none;">Message Aleinad</a>
+        </p>
+        <div class="social-icons">
+          <a href="https://wa.me/34604247228" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://instagram.com/aleinad_tatto" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://instagram.com/aleinad_tatto" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <footer>
+    Aleinad Tattoo · Website by <span class="rapcer">RAPCER</span>
+  </footer>
+
+  <script>
+    function sendBooking(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const service = document.getElementById("service").value;
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+      const message = document.getElementById("message").value;
+
+      const tattooPhone = "34604247228";
+
+      const text =
+        `New Aleinad Tattoo Booking Request:%0A%0A` +
+        `Name: ${name}%0A` +
+        `WhatsApp: ${phone}%0A` +
+        `Style: ${service}%0A` +
+        `Date: ${date}%0A` +
+        `Time: ${time}%0A` +
+        `Idea: ${message}`;
+
+      window.open(`https://wa.me/${tattooPhone}?text=${text}`, "_blank");
+    }
+  </script>
+  <script>
+    function unlockPage() {
+      const pass = document.getElementById("lockPassword").value.trim();
+      const error = document.getElementById("lockError");
+      if (pass === "LoveGod" || pass === "Love God") {
+        document.getElementById("lockScreen").style.display = "none";
+      } else {
+        error.textContent = "Access denied. Please enter the correct preview code.";
+      }
+    }
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Enter" && document.getElementById("lockScreen").style.display !== "none") {
+        unlockPage();
+      }
+    });
+  </script>
+</body>
+</html>
+<style>
+/* FINAL CLEAN BACKGROUND FIX */
+body::after {
+  display: none !important;
+}
+
+body::before {
+  background:
+    radial-gradient(circle at top left, rgba(255,59,59,.18), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(255,59,59,.12), transparent 35%),
+    linear-gradient(180deg, #030303, #090304 45%, #030303) !important;
+}
+
+.scanline {
+  display: none !important;
+}
+
+/* RAPCER PRIVATE PREVIEW LOCK */
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background:
+    linear-gradient(rgba(0,0,0,.76), rgba(0,0,0,.92)),
+    url("assets/tattoo-lock.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 34px;
+  border-radius: 26px;
+  border: 1px solid rgba(255,59,59,.45);
+  background: rgba(0,0,0,.78);
+  text-align: center;
+  box-shadow: 0 0 50px rgba(255,59,59,.25);
+}
+
+.lock-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: url("assets/artist-hero.png");
+  background-size: cover;
+  background-position: center;
+  border: 2px solid rgba(255,59,59,.7);
+}
+
+.lock-card p {
+  color: #ff3b3b;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.lock-card h1 {
+  color: #fff;
+  font-size: 34px;
+  margin: 14px 0 24px;
+}
+
+.lock-card input {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.lock-card button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #ff3b3b;
+  color: #000;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+#lockError {
+  display: block;
+  color: #ff7070;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+</style>
